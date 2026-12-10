@@ -33,7 +33,7 @@ BREAKING CHANGE: co muszą zmienić wywołujący
 - `temat` jest w trybie rozkazującym, bez kropki na końcu.
 - Treść wyjaśnia, dlaczego, a nie tylko co. Podaj konkretne wartości przed i po.
 - Stopka `BREAKING CHANGE:` jest wymagana, gdy wywołujący muszą zmienić kod, np. nowe
-  wymagane pole w wyeksportowanym typie. Wtedy dopisz też `!` w nagłówku: `typ(obszar)!: temat`.
+  wymagane pole w wyeksportowanym typie. Wtedy dopisz też wykrzyknik przed dwukropkiem w nagłówku, np. `typ(obszar)!: temat`.
   Bez zmiany łamiącej nie dodawaj stopki.
 
 ## Zasady
