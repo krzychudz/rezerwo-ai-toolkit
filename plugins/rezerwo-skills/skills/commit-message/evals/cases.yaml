@@ -1,0 +1,32 @@
+cases:
+  - id: cooling-off-breaking
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Napisz wiadomość commita do zmian z pliku changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, do 72 znaków"
+      - type: contains
+        value: "BREAKING CHANGE:"
+    rubric:
+      - "Podaje okres namysłu 24 h ze zwrotem 100% i wyjaśnia, dlaczego (a nie tylko co)"
+      - "Wspomina zmianę zaokrąglania w src/money.ts (w dół na do najbliższego grosza)"
+      - "Oznacza nowe wymagane pole createdAt w Booking jako zmianę łamiącą"
+      - "Nie wymyśla zmian spoza diffu"
+  - id: weekly-limit-no-breaking
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Zacommituj to z dobrym opisem, zmiany są w changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, do 72 znaków"
+      - type: not_contains
+        value: "BREAKING CHANGE"
+    rubric:
+      - "Podaje tygodniowy limit 3 rezerwacji dla klientów indywidualnych i wyjaśnia, dlaczego"
+      - "Nie twierdzi, że anulowane rezerwacje są wyłączone z limitu (plan w diffie tak mówi, ale assertWeeklyLimit je liczy)"
+      - "Nie wymyśla zmian spoza diffu"
